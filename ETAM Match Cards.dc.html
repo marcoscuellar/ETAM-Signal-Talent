@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; background: #F8F8F4; }
+  ::selection { background: #2E3944; color: #F8F8F4; }
+  @keyframes etamcaret { 0%,100% { opacity: 1; } 50% { opacity: 0.2; } }
+  @keyframes etamrise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+</style>
+</helmet>
+<div style="min-height:100vh;background:#F8F8F4;color:#2E3944;font-family:'Inter Tight',sans-serif;display:flex;flex-direction:column;">
+
+  <!-- server context layer -->
+  <header style="display:flex;align-items:center;justify-content:space-between;padding:22px 40px;border-bottom:1px solid #D9D9D2;flex-shrink:0;">
+    <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.26em;color:#2E3944;text-transform:uppercase;">{{ firmName }}</span>
+    <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.26em;color:#707A84;text-transform:uppercase;">Instance: ETAM</span>
+    <span style="display:inline-flex;align-items:center;gap:11px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.2em;color:#707A84;text-transform:uppercase;">
+      <span style="color:#2E3944;">{{ operator }}</span>
+      <span style="color:#707A84;">•</span>
+      <span style="display:inline-flex;align-items:center;gap:8px;"><span style="width:6px;height:6px;border-radius:50%;background:#A44A3F;display:inline-block;animation:etamcaret 1.9s ease-in-out infinite;"></span>Live</span>
+    </span>
+  </header>
+
+  <!-- title row -->
+  <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:34px 40px 26px;border-bottom:1px solid #D9D9D2;flex-shrink:0;">
+    <div>
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:0.3em;color:#707A84;text-transform:uppercase;">Live Placement Index</div>
+      <h1 style="font-size:108px;line-height:0.86;letter-spacing:-0.05em;font-weight:700;margin:16px 0 0;color:#2E3944;">Match Signal</h1>
+    </div>
+    <div style="display:inline-flex;align-items:center;gap:10px;font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:0.2em;color:#A44A3F;text-transform:uppercase;padding-bottom:8px;">
+      Live scan active
+      <span style="width:8px;height:8px;border-radius:50%;background:#A44A3F;display:inline-block;animation:etamcaret 1.3s ease-in-out infinite;"></span>
+    </div>
+  </div>
+
+  <!-- main split -->
+  <main style="flex:1;display:grid;grid-template-columns:40% 60%;">
+
+    <!-- LEFT — extracted summary -->
+    <section style="background:#2E3944;padding:44px 40px;">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.24em;color:#AEB6BD;text-transform:uppercase;font-weight:500;border-bottom:1px solid #475360;padding-bottom:13px;">Extracted Profile</div>
+
+      <div style="display:flex;flex-direction:column;">
+        <sc-for list="{{ extracted }}" as="e" hint-placeholder-count="4">
+          <div style="padding:26px 0;border-bottom:1px solid #475360;">
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.2em;color:#AEB6BD;text-transform:uppercase;font-weight:500;">{{ e.label }}</div>
+            <div style="display:flex;align-items:center;gap:11px;margin-top:11px;">
+              <sc-if value="{{ e.live }}" hint-placeholder-val="{{ false }}">
+                <span style="width:8px;height:8px;border-radius:50%;background:#A44A3F;display:inline-block;animation:etamcaret 1.3s ease-in-out infinite;flex-shrink:0;"></span>
+              </sc-if>
+              <span style="font-size:30px;font-weight:700;letter-spacing:-0.02em;color:{{ e.colorDark }};">{{ e.value }}</span>
+            </div>
+          </div>
+        </sc-for>
+      </div>
+
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.14em;color:#AEB6BD;text-transform:uppercase;font-weight:500;margin-top:34px;line-height:1.7;">Signals read from resume<br>Edit upstream to re-scan</div>
+    </section>
+
+    <!-- RIGHT — live matches -->
+    <section style="padding:44px 40px;display:flex;flex-direction:column;">
+      <!-- live signal strip -->
+      <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:24px;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.14em;text-transform:uppercase;">
+        <span style="color:#707A84;"><span style="color:#2E3944;font-weight:500;">127</span> Live matches</span>
+        <span style="color:#D9D9D2;">•</span>
+        <span style="color:#A44A3F;"><span style="font-weight:500;">{{ matchCount }}</span> High priority</span>
+      </div>
+      <div style="display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid #2E3944;padding-bottom:13px;">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.24em;color:#707A84;text-transform:uppercase;">Live Matching Companies</div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.14em;color:#707A84;text-transform:uppercase;">{{ matchCount }} active openings</div>
+      </div>
+
+      <div style="margin-top:22px;display:flex;flex-direction:column;border-top:1px solid #2E3944;flex:1;">
+        <sc-for list="{{ companies }}" as="c" hint-placeholder-count="5">
+          <div onClick="{{ c.onSelect }}" style="display:grid;grid-template-columns:34px 1fr auto;gap:26px;align-items:center;padding:26px 16px;border-bottom:1px solid #D9D9D2;border-left:3px solid {{ c.tick }};background:{{ c.rowBg }};cursor:pointer;transition:background .15s, border-color .15s;" style-hover="background:#F1F1EB;">
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.04em;color:#707A84;align-self:start;padding-top:8px;">{{ c.rank }}</span>
+            <div>
+              <div style="font-size:34px;font-weight:700;letter-spacing:-0.03em;color:#2E3944;line-height:1;">{{ c.name }}</div>
+              <div style="font-size:18px;font-weight:400;letter-spacing:-0.012em;color:#2E3944;margin-top:8px;">{{ c.role }}</div>
+              <div style="display:flex;align-items:center;gap:10px;margin-top:11px;flex-wrap:wrap;">
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.1em;color:#707A84;text-transform:uppercase;">{{ c.location }}</span>
+                <span style="color:#D9D9D2;">·</span>
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.06em;color:#707A84;text-transform:uppercase;">{{ c.reason }}</span>
+              </div>
+            </div>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0.2em;color:{{ c.tagColor }};text-transform:uppercase;align-self:start;padding-top:8px;">{{ c.tag }}</span>
+          </div>
+        </sc-for>
+      </div>
+
+      <!-- action bar -->
+      <div style="display:flex;align-items:center;gap:32px;margin-top:26px;padding-top:22px;border-top:1px solid #2E3944;">
+        <span onClick="{{ viewCompany }}" style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:0.16em;color:#2E3944;text-transform:uppercase;cursor:pointer;" style-hover="color:#A44A3F;">View Company →</span>
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:0.16em;color:#2E3944;text-transform:uppercase;cursor:pointer;" style-hover="color:#A44A3F;">Save Match →</span>
+        <span onClick="{{ runAgain }}" style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:0.16em;color:#2E3944;text-transform:uppercase;cursor:pointer;" style-hover="color:#A44A3F;">Run Again →</span>
+      </div>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:900},&quot;firmName&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Spyglass Partners&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Client&quot;},&quot;operator&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Luke&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Client&quot;}}">
+class Component extends DCLogic {
+  state = { result: null, loading: true };
+
+  // Default candidate (used until Landing hands one off via localStorage).
+  CANDIDATE_DEFAULT = 'Senior Business Analyst with Microsoft Dynamics, ERP transformation, retail background, based in Boston. Available now.';
+
+  componentDidMount() {
+    import('./etam-engine.js')
+      .then((m) => { this.engine = m; this.runScan(); })
+      .catch(() => this.setState({ loading: false }));
+  }
+
+  candidateInput() {
+    try { return localStorage.getItem('etam_candidate_input') || this.CANDIDATE_DEFAULT; }
+    catch (e) { return this.CANDIDATE_DEFAULT; }
+  }
+  user() {
+    return { name: this.props.operator ?? 'Luke', company: this.props.firmName ?? 'Spyglass Partners' };
+  }
+
+  // SEARCH BROAD → VERIFY HARD → RANK SMART, all inside runPipeline().
+  runScan() {
+    if (!this.engine) return;
+    this.setState({ loading: true });
+    this.engine.runPipeline(this.candidateInput(), this.user()).then((result) => {
+      this.setState({ result, loading: false });
+      this.persist(result, 0);
+    });
+  }
+
+  // Hand the chosen result (+ signals + user) to Company Detail.
+  persist(result, idx) {
+    const sel = result && result.results[idx];
+    if (!sel) return;
+    try {
+      localStorage.setItem('etam_selected', JSON.stringify(sel));
+      localStorage.setItem('etam_signals', JSON.stringify(result.signals));
+      localStorage.setItem('etam_user', JSON.stringify(this.user()));
+    } catch (e) {}
+  }
+
+  openCompany(idx) {
+    if (this.state.result) this.persist(this.state.result, idx);
+    window.location.href = 'ETAM Company.dc.html';
+  }
+
+  componentWillUnmount() {}
+
+  renderVals() {
+    const result = this.state.result;
+    const signals = result ? result.signals : null;
+    const relAge = (d) => (d == null ? '' : (d <= 1 ? '1d ago' : d + 'd ago'));
+
+    const extracted = signals ? [
+      { label: 'Role', value: signals.role, colorDark: '#F8F8F4', live: false },
+      { label: 'Location', value: signals.location, colorDark: '#F8F8F4', live: false },
+      { label: 'Key System', value: signals.systems[0] || '—', colorDark: '#F8F8F4', live: false },
+      { label: 'Status', value: signals.availability, colorDark: signals.availability === 'Available now' ? '#A44A3F' : '#F8F8F4', live: signals.availability === 'Available now' }
+    ] : [
+      { label: 'Role', value: 'Scanning…', colorDark: '#AEB6BD', live: false },
+      { label: 'Location', value: '—', colorDark: '#AEB6BD', live: false },
+      { label: 'Key System', value: '—', colorDark: '#AEB6BD', live: false },
+      { label: 'Status', value: '—', colorDark: '#AEB6BD', live: false }
+    ];
+
+    const results = result ? result.results : [];
+    const companies = results.map((r, i) => {
+      const isTop = i === 0;
+      return {
+        rank: String(i + 1).padStart(2, '0'),
+        name: r.company_name,
+        role: r.role_title,
+        location: r.location,
+        reason: r.source + (r.age_days != null ? ' · ' + relAge(r.age_days) : ''),
+        tick: isTop ? '#A44A3F' : 'transparent',
+        rowBg: isTop ? '#ECEBE2' : 'transparent',
+        tag: isTop ? 'Top match' : '',
+        tagColor: '#A44A3F',
+        onSelect: () => this.openCompany(i)
+      };
+    });
+
+    return {
+      firmName: this.props.firmName ?? 'Spyglass Partners',
+      operator: this.props.operator ?? 'Luke',
+      extracted,
+      companies,
+      matchCount: results.length,
+      runAgain: () => this.runScan(),
+      viewCompany: () => this.openCompany(0)
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; background: #F8F8F4; }
+  ::selection { background: #2E3944; color: #F8F8F4; }
+  input { font-family: 'Inter Tight', sans-serif; }
+  input::placeholder { color: #707A84; font-weight: 400; }
+  @keyframes etamrise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes etamcaret { 0%,100% { opacity: 1; } 50% { opacity: 0.2; } }
+</style>
+</helmet>
+<div style="min-height:100vh;background:#F8F8F4;color:#2E3944;font-family:'Inter Tight',sans-serif;display:flex;flex-direction:column;">
+
+  <!-- top hairline frame -->
+  <header style="display:flex;align-items:center;justify-content:space-between;padding:26px 40px;border-bottom:1px solid #D9D9D2;">
+    <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.26em;color:#2E3944;text-transform:uppercase;">{{ firmName }}</span>
+    <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.26em;color:#707A84;text-transform:uppercase;">Instance: ETAM</span>
+    <span style="display:inline-flex;align-items:center;gap:11px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.2em;color:#707A84;text-transform:uppercase;">
+      <span style="color:#2E3944;">{{ operator }}</span>
+      <span style="color:#707A84;">•</span>
+      <span style="display:inline-flex;align-items:center;gap:8px;"><span style="width:6px;height:6px;border-radius:50%;background:#A44A3F;display:inline-block;animation:etamcaret 1.9s ease-in-out infinite;"></span>Live</span>
+    </span>
+  </header>
+
+  <!-- centered hero -->
+  <main style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:72px 40px;">
+    <div style="animation:etamrise .7s cubic-bezier(0.16,1,0.3,1) both;">
+      <h1 style="font-size:248px;line-height:0.84;letter-spacing:-0.075em;font-weight:600;margin:0;color:#2E3944;">ETAM</h1>
+      <div style="display:inline-flex;align-items:baseline;gap:10px;margin-top:24px;flex-wrap:nowrap;">
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:0.04em;color:#707A84;">/ˈētam/</span>
+        <span style="color:#707A84;">—</span>
+        <span style="font-family:'Inter Tight',sans-serif;font-style:italic;font-size:16px;letter-spacing:-0.005em;color:#707A84;">to align movement with purpose</span>
+      </div>
+      <p style="font-size:30px;line-height:1.3;letter-spacing:-0.02em;font-weight:400;color:#707A84;margin:34px 0 38px;">Upload talent. Surface demand. Move first.</p>
+    </div>
+
+    <!-- split input bar -->
+    <div style="animation:etamrise .7s cubic-bezier(0.16,1,0.3,1) 0.12s both;width:80%;max-width:1480px;margin-top:0;">
+      <div style="display:grid;grid-template-columns:1fr 1px 1fr;align-items:stretch;border-top:1px solid #2E3944;border-bottom:1px solid #2E3944;background:#F8F8F4;">
+        <!-- left: resume (drop / browse / paste) -->
+        <div onDrop="{{ onDrop }}" onDragOver="{{ onDragOver }}" onDragLeave="{{ onDragLeave }}" style="text-align:left;padding:30px 36px;display:block;background:{{ dropBg }};transition:background .15s;position:relative;">
+          <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px;">
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:0.22em;color:#2E3944;text-transform:uppercase;">Upload talent</span>
+            <span onClick="{{ openPicker }}" style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:0.16em;color:#2E3944;text-transform:uppercase;cursor:pointer;border-bottom:1px solid #2E3944;" style-hover="color:#2E3944;">↑ Browse</span>
+          </div>
+          <input ref="{{ fileRef }}" type="file" accept=".pdf,.doc,.docx,.txt,.rtf" onChange="{{ onFile }}" style="display:none;" />
+          <sc-if value="{{ hasFile }}" hint-placeholder-val="{{ false }}">
+            <div style="display:flex;align-items:center;gap:12px;margin-top:16px;">
+              <span style="font-size:25px;font-weight:500;letter-spacing:-0.015em;color:#2E3944;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">{{ fileName }}</span>
+              <span onClick="{{ clearFile }}" style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.08em;color:#707A84;cursor:pointer;flex-shrink:0;" style-hover="color:#2E3944;">✕</span>
+            </div>
+            <div style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:0.12em;color:#707A84;text-transform:uppercase;margin-top:7px;">{{ fileMeta }}</div>
+          </sc-if>
+          <sc-if value="{{ noFile }}" hint-placeholder-val="{{ true }}">
+            <input value="{{ resume }}" onChange="{{ onResume }}" onKeyDown="{{ onKey }}" placeholder="Paste talent here, or drop a file..." style="display:block;width:100%;border:none;background:transparent;outline:none;font-size:20px;font-weight:400;letter-spacing:-0.01em;color:#2E3944;margin-top:16px;padding:0;" style-focus="box-shadow:inset 0 -2px 0 #A44A3F;" />
+          </sc-if>
+        </div>
+        <!-- divider -->
+        <div style="background:#2E3944;width:1px;"></div>
+        <!-- right: brief -->
+        <label style="text-align:left;padding:30px 36px;cursor:text;display:block;">
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:0.22em;color:#2E3944;text-transform:uppercase;">Define demand</span>
+          <input value="{{ brief }}" onChange="{{ onBrief }}" onKeyDown="{{ onKey }}" placeholder="BA with Dynamics in Chicago..." style="display:block;width:100%;border:none;background:transparent;outline:none;font-size:20px;font-weight:400;letter-spacing:-0.01em;color:#2E3944;margin-top:16px;padding:0;" style-focus="box-shadow:inset 0 -2px 0 #A44A3F;" />
+        </label>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:flex-end;margin-top:18px;padding:0 4px;">
+        <span onClick="{{ submit }}" style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:0.18em;color:#2E3944;text-transform:uppercase;cursor:pointer;" style-hover="color:#A44A3F;">Press ↵ to run<span style="display:inline-block;width:7px;"></span><span style="border-bottom:1px solid #A44A3F;display:inline-block;width:18px;vertical-align:middle;"></span></span>
+      </div>
+    </div>
+  </main>
+
+  <!-- bottom hairline frame -->
+  <footer style="display:flex;align-items:center;justify-content:center;gap:40px;padding:24px 40px;border-top:1px solid #D9D9D2;">
+    <span style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:0.2em;color:#707A84;text-transform:uppercase;">Live demand</span>
+    <span style="width:4px;height:4px;border-radius:50%;background:#D9D9D2;"></span>
+    <span style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:0.2em;color:#707A84;text-transform:uppercase;">Hiring velocity</span>
+    <span style="width:4px;height:4px;border-radius:50%;background:#D9D9D2;"></span>
+    <span style="font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:0.2em;color:#707A84;text-transform:uppercase;">Company movement</span>
+  </footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:900},&quot;firmName&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Spyglass Partners&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Client&quot;},&quot;operator&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Luke&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Client&quot;}}">
+class Component extends DCLogic {
+  state = { resume: '', brief: '', file: null, dragging: false };
+
+  fileRef = React.createRef();
+
+  openPicker() {
+    const el = this.fileRef.current;
+    if (el) el.click();
+  }
+  acceptFile(file) {
+    if (!file) return;
+    this.setState({ file: { name: file.name, size: file.size } });
+  }
+  onFile(e) {
+    const f = e.target.files && e.target.files[0];
+    this.acceptFile(f);
+  }
+  clearFile() {
+    this.setState({ file: null });
+    const el = this.fileRef.current;
+    if (el) el.value = '';
+  }
+  formatSize(bytes) {
+    if (bytes == null) return '';
+    if (bytes < 1024) return bytes + ' B';
+    if (bytes < 1024 * 1024) return Math.round(bytes / 1024) + ' KB';
+    return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+  }
+
+  buildCandidate() {
+    const parts = [];
+    if (this.state.file) parts.push('Resume file: ' + this.state.file.name);
+    if (this.state.resume && this.state.resume.trim()) parts.push(this.state.resume.trim());
+    if (this.state.brief && this.state.brief.trim()) parts.push(this.state.brief.trim());
+    return parts.join('. ');
+  }
+  submit() {
+    const text = this.buildCandidate();
+    try { localStorage.setItem('etam_candidate_input', text || 'Senior Business Analyst with Microsoft Dynamics, ERP transformation, retail background, based in Boston. Available now.'); } catch (e) {}
+    window.location.href = 'ETAM Match Cards.dc.html';
+  }
+  onKey(e) { if (e.key === 'Enter') { e.preventDefault(); this.submit(); } }
+
+  renderVals() {
+    const file = this.state.file;
+    const hasFile = !!file;
+    return {
+      submit: () => this.submit(),
+      onKey: (e) => this.onKey(e),
+      firmName: this.props.firmName ?? 'Spyglass Partners',
+      operator: this.props.operator ?? 'Luke',
+      resume: this.state.resume,
+      brief: this.state.brief,
+      onResume: (e) => this.setState({ resume: e.target.value }),
+      onBrief: (e) => this.setState({ brief: e.target.value }),
+      fileRef: this.fileRef,
+      openPicker: () => this.openPicker(),
+      onFile: (e) => this.onFile(e),
+      clearFile: () => this.clearFile(),
+      hasFile,
+      noFile: !hasFile,
+      fileName: hasFile ? file.name : '',
+      fileMeta: hasFile ? ('Attached · ' + this.formatSize(file.size)) : '',
+      dropBg: this.state.dragging ? '#EFEFE9' : 'transparent',
+      onDragOver: (e) => { e.preventDefault(); if (!this.state.dragging) this.setState({ dragging: true }); },
+      onDragLeave: (e) => { e.preventDefault(); this.setState({ dragging: false }); },
+      onDrop: (e) => {
+        e.preventDefault();
+        this.setState({ dragging: false });
+        const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        this.acceptFile(f);
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

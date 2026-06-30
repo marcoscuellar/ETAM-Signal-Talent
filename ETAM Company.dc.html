@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; background: #F8F8F4; }
+  ::selection { background: #2E3944; color: #F8F8F4; }
+  a { color: inherit; }
+  @keyframes etamcaret { 0%,100% { opacity: 1; } 50% { opacity: 0.2; } }
+</style>
+</helmet>
+<div style="min-height:100vh;background:#F8F8F4;color:#2E3944;font-family:'Inter Tight',sans-serif;display:flex;flex-direction:column;">
+
+  <!-- server context layer -->
+  <header style="display:flex;align-items:center;justify-content:space-between;padding:22px 40px;border-bottom:1px solid #D9D9D2;flex-shrink:0;">
+    <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.26em;color:#2E3944;text-transform:uppercase;">{{ firmName }}</span>
+    <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.26em;color:#707A84;text-transform:uppercase;">Instance: ETAM</span>
+    <span style="display:inline-flex;align-items:center;gap:11px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.2em;color:#707A84;text-transform:uppercase;">
+      <span style="color:#2E3944;">{{ operator }}</span>
+      <span style="color:#707A84;">•</span>
+      <span style="display:inline-flex;align-items:center;gap:8px;"><span style="width:6px;height:6px;border-radius:50%;background:#A44A3F;display:inline-block;animation:etamcaret 1.9s ease-in-out infinite;"></span>Live</span>
+    </span>
+  </header>
+
+  <!-- breadcrumb -->
+  <div style="padding:20px 44px 0;flex-shrink:0;">
+    <a href="ETAM Match Cards.dc.html" style="display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:0.18em;color:#707A84;text-transform:uppercase;text-decoration:none;" style-hover="color:#2E3944;">← Match Signal</a>
+  </div>
+  <!-- hero title row -->
+  <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:12px 44px 26px;border-bottom:1px solid #D9D9D2;flex-shrink:0;">
+    <h1 style="font-size:108px;line-height:0.86;letter-spacing:-0.05em;font-weight:700;margin:0;color:#2E3944;">{{ company.name }}</h1>
+    <span style="display:inline-flex;align-items:center;gap:10px;font-family:'IBM Plex Mono',monospace;font-size:11.5px;letter-spacing:0.2em;color:#A44A3F;text-transform:uppercase;padding-bottom:8px;flex-shrink:0;">Live scan active<span style="width:8px;height:8px;border-radius:50%;background:#A44A3F;display:inline-block;animation:etamcaret 1.3s ease-in-out infinite;"></span></span>
+  </div>
+
+  <!-- main split -->
+  <main style="flex:1;display:grid;grid-template-columns:40% 60%;">
+
+    <!-- LEFT — company snapshot -->
+    <section style="border-right:1px solid #D9D9D2;padding:44px 44px 56px;">
+      <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.24em;color:#707A84;text-transform:uppercase;border-bottom:1px solid #2E3944;padding-bottom:13px;">Company Snapshot</div>
+
+      <!-- snapshot meta -->
+      <div style="display:flex;flex-direction:column;margin-top:22px;">
+        <sc-for list="{{ snapshot }}" as="s" hint-placeholder-count="5">
+          <div style="display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid #D9D9D2;">
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:0.18em;color:#707A84;text-transform:uppercase;">{{ s.label }}</span>
+            <span style="font-size:17px;font-weight:500;letter-spacing:-0.01em;color:#2E3944;text-align:right;">{{ s.value }}</span>
+          </div>
+        </sc-for>
+      </div>
+
+      <a href="{{ company.jobUrl }}" target="_blank" style="display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.16em;color:#2E3944;text-transform:uppercase;text-decoration:none;margin-top:24px;border-bottom:1px solid #2E3944;padding-bottom:5px;" style-hover="color:#A44A3F;border-bottom-color:#A44A3F;">View Job →</a>
+
+      <!-- placement signal -->
+      <div style="margin-top:46px;">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.24em;color:#A44A3F;text-transform:uppercase;">Placement Signal</div>
+        <p style="font-size:19px;line-height:1.55;font-weight:400;letter-spacing:-0.01em;color:#2E3944;margin:16px 0 0;">{{ company.signal }}</p>
+      </div>
+
+      <!-- signal strip -->
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;">
+        <span style="display:inline-flex;align-items:center;gap:8px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:0.14em;color:#A44A3F;text-transform:uppercase;border:1px solid #E3CFC9;padding:7px 12px;"><span style="width:6px;height:6px;border-radius:50%;background:#A44A3F;display:inline-block;animation:etamcaret 1.3s ease-in-out infinite;"></span>Hiring active</span>
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:0.14em;color:#707A84;text-transform:uppercase;border:1px solid #D9D9D2;padding:7px 12px;">ERP transformation</span>
+        <span style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:0.14em;color:#707A84;text-transform:uppercase;border:1px solid #D9D9D2;padding:7px 12px;">3 open roles</span>
+      </div>
+
+      <!-- live signals (compact intel) -->
+      <div style="margin-top:46px;">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.24em;color:#707A84;text-transform:uppercase;border-bottom:1px solid #2E3944;padding-bottom:13px;">Live Signals</div>
+
+        <!-- hiring velocity -->
+        <div style="padding:22px 0;border-bottom:1px solid #D9D9D2;">
+          <div style="display:flex;align-items:baseline;justify-content:space-between;">
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0.18em;color:#707A84;text-transform:uppercase;">Hiring Velocity</span>
+            <span style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0.14em;color:#A44A3F;text-transform:uppercase;">↑ Accelerating</span>
+          </div>
+          <div style="display:flex;align-items:flex-end;gap:14px;margin-top:12px;">
+            <div style="display:flex;align-items:baseline;gap:7px;flex-shrink:0;">
+              <span style="font-size:32px;font-weight:700;letter-spacing:-0.03em;color:#2E3944;line-height:1;">8</span>
+              <span style="font-size:13px;color:#707A84;">roles · 30d</span>
+            </div>
+            <div style="display:flex;align-items:flex-end;gap:4px;height:26px;flex:1;">
+              <sc-for list="{{ velocity }}" as="b" hint-placeholder-count="7">
+                <span style="flex:1;height:{{ b.h }}px;background:{{ b.color }};display:inline-block;"></span>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+
+        <!-- duplicate + growth quick stats -->
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:18px 0;border-bottom:1px solid #D9D9D2;">
+          <span style="display:inline-flex;align-items:center;gap:9px;font-size:15px;color:#2E3944;"><span style="width:6px;height:6px;border-radius:50%;background:#A44A3F;display:inline-block;flex-shrink:0;"></span>BA role reposted 3× · 60d</span>
+        </div>
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid #D9D9D2;">
+          <span style="font-size:15px;color:#2E3944;">Headcount</span>
+          <span style="font-size:15px;font-weight:600;color:#2E3944;">↑ 18% YoY</span>
+        </div>
+        <div style="display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid #D9D9D2;">
+          <span style="font-size:15px;color:#2E3944;">Tech & systems team</span>
+          <span style="font-size:15px;font-weight:600;color:#2E3944;">↑ 34% YoY</span>
+        </div>
+
+        <!-- recent movement -->
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0.18em;color:#707A84;text-transform:uppercase;margin-top:24px;">Recent Movement</div>
+        <div style="display:flex;flex-direction:column;margin-top:4px;">
+          <sc-for list="{{ movement }}" as="n" hint-placeholder-count="3">
+            <a href="{{ n.src }}" target="_blank" style="display:block;padding:13px 0;border-bottom:1px solid #D9D9D2;text-decoration:none;" style-hover="background:#F1F1EB;">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:9px;">
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <sc-if value="{{ n.live }}" hint-placeholder-val="{{ false }}">
+                    <span style="width:6px;height:6px;border-radius:50%;background:#A44A3F;display:inline-block;animation:etamcaret 1.3s ease-in-out infinite;flex-shrink:0;"></span>
+                  </sc-if>
+                  <span style="font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:0.14em;color:#707A84;text-transform:uppercase;">{{ n.date }}</span>
+                </div>
+                <span style="font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:0.1em;color:#9A9A92;text-transform:uppercase;">↗ {{ n.srcLabel }}</span>
+              </div>
+              <div style="font-size:14.5px;line-height:1.4;color:#2E3944;margin-top:6px;">{{ n.text }}</div>
+            </a>
+          </sc-for>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT — outreach draft -->
+    <section style="padding:44px 44px 56px;display:flex;flex-direction:column;">
+      <div style="display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid #2E3944;padding-bottom:13px;">
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.24em;color:#707A84;text-transform:uppercase;">Outreach Draft</div>
+        <div style="font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:0.14em;color:#707A84;text-transform:uppercase;">Ready to send</div>
+      </div>
+
+      <!-- draft sheet -->
+      <div style="border:1px solid #D9D9D2;background:#FCFCFA;padding:40px 44px;margin-top:24px;flex:1;">
+        <div style="font-size:18px;line-height:1.7;color:#2E3944;max-width:64ch;white-space:pre-wrap;font-family:'Inter Tight',sans-serif;">{{ outreachText }}</div>
+      </div>
+
+      <!-- bottom actions -->
+      <div style="display:flex;align-items:center;gap:30px;margin-top:24px;padding-top:22px;border-top:1px solid #2E3944;">
+        <span onClick="{{ copyEmail }}" style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.16em;color:{{ copyColor }};text-transform:uppercase;cursor:pointer;border-bottom:1px solid {{ copyColor }};padding-bottom:5px;" style-hover="color:#A44A3F;border-bottom-color:#A44A3F;">{{ copyLabel }}</span>
+        <sc-for list="{{ refineActions }}" as="a" hint-placeholder-count="3">
+          <span onClick="{{ a.onClick }}" style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.16em;color:{{ a.color }};text-transform:uppercase;cursor:pointer;border-bottom:1px solid {{ a.border }};padding-bottom:5px;" style-hover="color:#A44A3F;">{{ a.label }}</span>
+        </sc-for>
+      </div>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:900},&quot;firmName&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Spyglass Partners&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Client&quot;},&quot;operator&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;Luke&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Client&quot;}}">
+class Component extends DCLogic {
+  state = { copied: false, variant: null, selected: null, signals: null, userObj: null, ready: false };
+
+  VELOCITY = [10, 13, 11, 16, 19, 22, 30];
+  MOVEMENT = [
+    { date: 'Jun 2026', text: 'Announced multi-year Dynamics 365 platform investment', live: true, src: '#', srcLabel: 'Press release' },
+    { date: 'May 2026', text: 'BA posting velocity up 140% QoQ', live: false, src: '#', srcLabel: 'ETAM index' },
+    { date: 'Apr 2026', text: 'Hired new VP of Business Transformation', live: false, src: '#', srcLabel: 'LinkedIn' }
+  ];
+
+  // Fallback shown if Company Detail is opened directly (no handoff in storage).
+  FALLBACK = {
+    name: 'Wayfair',
+    role: 'Senior Business Analyst',
+    location: 'Boston, MA',
+    posted: 'Posted 2 days ago',
+    source: 'LinkedIn',
+    openRoles: 'Multiple open',
+    jobUrl: '#',
+    signal: 'Wayfair is actively hiring against an ERP transformation initiative and currently has multiple analyst openings. The candidate\u2019s Dynamics experience and retail background align closely with the active scope.'
+  };
+
+  componentDidMount() {
+    let selected = null, signals = null, userObj = null;
+    try { selected = JSON.parse(localStorage.getItem('etam_selected') || 'null'); } catch (e) {}
+    try { signals = JSON.parse(localStorage.getItem('etam_signals') || 'null'); } catch (e) {}
+    try { userObj = JSON.parse(localStorage.getItem('etam_user') || 'null'); } catch (e) {}
+    this.setState({ selected: selected, signals: signals, userObj: userObj });
+    import('./etam-engine.js').then((m) => { this.engine = m; this.setState({ ready: true }); }).catch(() => {});
+  }
+
+  user() {
+    return this.state.userObj || { name: this.props.operator ?? 'Luke', company: this.props.firmName ?? 'Spyglass Partners' };
+  }
+  jobObj() {
+    const s = this.state.selected;
+    if (!s) return null;
+    return { company_name: s.company_name, role_title: s.role_title, location: s.location, job_description: s.placement_signal || '' };
+  }
+  fallbackLetter() {
+    const u = this.user();
+    return [
+      'Hi [Name],', '',
+      'Looks like your team is actively hiring and scaling around active systems work.', '',
+      'My name is ' + u.name + ', and I\u2019m with ' + u.company + '. We recently had a candidate become available who aligns closely with the scope of your current opening.', '',
+      'A few quick highlights:',
+      '\u2014 Deep Microsoft Dynamics experience',
+      '\u2014 Led ERP transformation initiatives across retail',
+      '\u2014 Strong cross-functional stakeholder management', '',
+      'Happy to send the full resume if relevant. Open to a quick conversation this week?', '',
+      'Best,', u.name
+    ].join('\n');
+  }
+  baseOutreach() {
+    const job = this.jobObj(), signals = this.state.signals;
+    if (this.engine && job && signals) return this.engine.generateOutreach(job, signals, this.user());
+    return this.fallbackLetter();
+  }
+  outreachText() {
+    let text = this.baseOutreach();
+    if (this.engine && this.state.variant) {
+      text = this.engine.transformOutreach(text, this.state.variant, { job: this.jobObj(), signals: this.state.signals, user: this.user() });
+    }
+    return text;
+  }
+  setVariant(v) { this.setState({ variant: this.state.variant === v ? null : v }); }
+
+  copyEmail() {
+    const done = () => {
+      this.setState({ copied: true });
+      if (this._t) clearTimeout(this._t);
+      this._t = setTimeout(() => this.setState({ copied: false }), 1800);
+    };
+    try {
+      const text = this.outreachText();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, done);
+      } else { done(); }
+    } catch (e) { done(); }
+  }
+  componentWillUnmount() { if (this._t) clearTimeout(this._t); }
+
+  renderVals() {
+    const sel = this.state.selected, fb = this.FALLBACK;
+    const relAge = (d) => (d == null ? '' : (d <= 1 ? '1 day ago' : d + ' days ago'));
+
+    const company = sel
+      ? { name: sel.company_name, jobUrl: sel.job_url || '#', signal: sel.placement_signal || fb.signal }
+      : { name: fb.name, jobUrl: fb.jobUrl, signal: fb.signal };
+
+    const snapshot = sel ? [
+      { label: 'Job Title', value: sel.role_title },
+      { label: 'Location', value: sel.location },
+      { label: 'Posted', value: sel.age_days != null ? 'Posted ' + relAge(sel.age_days) : (sel.posted_date || '—') },
+      { label: 'Source', value: sel.source },
+      { label: 'Open Roles', value: fb.openRoles }
+    ] : [
+      { label: 'Job Title', value: fb.role },
+      { label: 'Location', value: fb.location },
+      { label: 'Posted', value: fb.posted },
+      { label: 'Source', value: fb.source },
+      { label: 'Open Roles', value: fb.openRoles }
+    ];
+
+    const copied = this.state.copied;
+    const max = Math.max.apply(null, this.VELOCITY);
+    const velocity = this.VELOCITY.map((v, i) => ({
+      h: Math.round((v / max) * 26),
+      color: i === this.VELOCITY.length - 1 ? '#A44A3F' : '#D9D9D2'
+    }));
+    const mkAction = (key, label) => ({
+      label, onClick: () => this.setVariant(key),
+      color: this.state.variant === key ? '#A44A3F' : '#2E3944',
+      border: this.state.variant === key ? '#A44A3F' : 'transparent'
+    });
+
+    return {
+      firmName: this.props.firmName ?? 'Spyglass Partners',
+      operator: this.props.operator ?? 'Luke',
+      company,
+      snapshot,
+      velocity,
+      movement: this.MOVEMENT,
+      outreachText: this.outreachText(),
+      refineActions: [mkAction('refine', 'Refine →'), mkAction('shorter', 'Shorter →'), mkAction('longer', 'Longer →')],
+      copyEmail: () => this.copyEmail(),
+      copyLabel: copied ? 'Copied ✓' : 'Copy to Email →',
+      copyColor: copied ? '#A44A3F' : '#2E3944'
+    };
+  }
+}
+</script>
+</body>
+</html>
