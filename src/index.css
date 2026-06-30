@@ -1,0 +1,34 @@
+/* Global resets + ETAM animations. Component styling lives inline (per the
+   prototype's self-contained design language). */
+* { box-sizing: border-box; }
+html, body, #root { margin: 0; padding: 0; }
+body {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  background: #F8F8F4;
+}
+::selection { background: #2E3944; color: #F8F8F4; }
+a { color: inherit; }
+input { font-family: 'Inter Tight', sans-serif; }
+input::placeholder { color: #707A84; font-weight: 400; }
+
+@keyframes etamrise {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes etamcaret {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.2; }
+}
+
+/* Hover transitions that inline styles can't express cleanly. */
+.etam-row { transition: background .15s, border-color .15s; }
+.etam-row:hover { background: #F1F1EB !important; }
+
+/* Text-link hover → oxide (mirrors style-hover in the prototypes). */
+.etam-link { transition: color .15s, border-color .15s; cursor: pointer; }
+.etam-link:hover { color: #A44A3F !important; }
+.etam-link.bordered:hover { border-bottom-color: #A44A3F !important; }
+
+/* Focus underline for the split-bar inputs. */
+.etam-input:focus { box-shadow: inset 0 -2px 0 #A44A3F; }

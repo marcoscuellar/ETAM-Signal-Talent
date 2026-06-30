@@ -1,5 +1,26 @@
 # Handoff: ETAM — Candidate-First Placement Intelligence (V1)
 
+## Running the app (React + Vite implementation)
+The designs in this bundle have been implemented as a React + Vite application
+that reuses `etam-engine.js` directly.
+
+```bash
+npm install
+npm run dev      # http://localhost:5173
+npm run build    # production build → dist/
+npm run preview  # serve the production build
+```
+
+Structure:
+- `src/etam-engine.js` — the pipeline, ported as-is from `etam-engine.js`.
+- `src/pages/` — `Landing`, `MatchSignal`, `CompanyDetail` (the three screens).
+- `src/components/` — shared `ServerHeader`, `LiveDot`.
+- `src/theme.js` — design tokens (single source of truth for the visual system).
+- `src/config.jsx` — per-client `operator` / `firmName` configuration.
+- `src/store.js` — `localStorage` handoff (`etam_candidate_input`, `etam_selected`, …).
+
+The original `.dc.html` prototypes are retained below as the design source of truth.
+
 ## Overview
 ETAM is a recruiter tool that answers one question: **"I have this candidate — who is hiring for them right now?"** A recruiter uploads talent (resume / LinkedIn paste / brief), ETAM extracts hiring signals, searches live job sources, verifies and ranks matches, and produces a ready-to-send outreach email. Principle: **SEARCH BROAD → VERIFY HARD → RANK SMART.**
 
